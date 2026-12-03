@@ -47,7 +47,7 @@ import { siteConfig } from '@/config/site';
 export const config = {
   runtime: 'nodejs',
   matcher: [
-    '/((?!ns/|spec/|unite-v2(?:/|$)|_next/|favicon.ico|icon|apple-icon|opengraph-image|twitter-image|sitemap.xml|robots.txt|manifest.webmanifest|agent/?$|\\.well-known/|.*\\.(?:png|jpg|jpeg|gif|svg|ico|webp|avif|css|js|map|txt|xml|json|woff2?|ttf)$).*)',
+    '/((?!ns/|spec/|unite-v2(?:/|$)|_next/|favicon.ico|icon|apple-icon|opengraph-image|twitter-image|sitemap.xml|robots.txt|manifest.webmanifest|agent/?$|\\.well-known/|.*\\.(?:png|jpg|jpeg|gif|svg|ico|webp|avif|css|js|map|txt|xml|json|woff2?|ttf|pdf)$).*)',
   ],
 };
 
