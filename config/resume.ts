@@ -70,6 +70,17 @@ export const resume = {
       ],
     },
     {
+      title: "Teaching (casual)",
+      org: "Department of Computer Science, University of Oxford",
+      orgHref: "https://www.cs.ox.ac.uk/",
+      location: "Oxford, UK",
+      start: "Feb 2026",
+      end: "Jun 2026",
+      bullets: [
+        "Taught for the Department of Computer Science across Hilary and Trinity terms 2026.",
+      ],
+    },
+    {
       title: "Software Engineer",
       org: "Inrupt",
       orgHref: "https://www.inrupt.com/",
