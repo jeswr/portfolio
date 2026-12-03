@@ -1,3 +1,41 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ---- CV / print ---------------------------------------------------------
+   /cv is designed to print to two A4 pages: `npm run cv:pdf` drives this via
+   Playwright, and visitors get the same result from the browser's
+   "Save as PDF". Site chrome is removed with Tailwind `print:` variants. */
+@page {
+  size: A4;
+  margin: 14mm 15mm;
+}
+
+@media print {
+  /* next-themes sets an inline `color-scheme: dark` on <html>; in that scheme
+     Chromium paints the page margins dark (#121212) in the PDF. */
+  :root,
+  html.dark {
+    color-scheme: light !important;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #27272a !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .cv-avoid-break {
+    break-inside: avoid;
+  }
+
+  .cv-section h2 {
+    break-after: avoid;
+  }
+
+  .cv-sheet a {
+    text-decoration: none;
+  }
+}

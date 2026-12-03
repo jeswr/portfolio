@@ -2,6 +2,12 @@ import { Link } from "@nextui-org/link";
 import NextImage from "next/image";
 
 import { siteConfig } from "@/config/site";
+import {
+  type Publication,
+  firstAuthorPublications,
+  coAuthoredPublications,
+} from "@/config/publications";
+import { resume, CV_PDF_PATH } from "@/config/resume";
 import { title, subtitle } from "@/components/primitives";
 import headshot from "@/public/jesse-wright.jpg";
 
@@ -104,135 +110,9 @@ const recommendedProjects: Project[] = [
   },
 ];
 
-type Publication = {
-  title: string;
-  venue: string;
-  note?: string;
-  href?: string;
-};
-
-// First-author papers first, then co-authored — each group newest-first.
-const firstAuthorPublications: Publication[] = [
-  {
-    title:
-      "Towards Provable Provenance and Privacy-Preserving Queries in Decentralised Data Architectures",
-    venue: "ISWC 2025 (Doctoral Consortium)",
-    note: "Sole author",
-    href: "https://ceur-ws.org/Vol-4085/paper19.pdf",
-  },
-  {
-    title: "N3.js Reasoner: Implementing reasoning in N3.js",
-    venue: "ISWC 2024 (Posters/Demos)",
-    note: "Sole author",
-    href: "https://ceur-ws.org/Vol-3828/paper23.pdf",
-  },
-  {
-    title:
-      "Here's Charlie! Realising the Semantic Web vision of Agents in the age of LLMs",
-    venue: "ISWC 2024 (Posters/Demos)",
-    note: "Sole author",
-    href: "https://ceur-ws.org/Vol-3828/paper38.pdf",
-  },
-  {
-    title:
-      "EYE JS: A client-side reasoning engine supporting Notation3 and RDF Surfaces",
-    venue: "ISWC 2024 (Posters/Demos)",
-    note: "1st of 3 authors",
-    href: "https://ceur-ws.org/Vol-3828/paper8.pdf",
-  },
-  {
-    title:
-      "Me want cookie! Towards automated and transparent data governance on the Web",
-    venue: "NXDG@SEMANTiCS 2024",
-    note: "1st of 3 authors",
-    href: "https://ceur-ws.org/Vol-3891/paper4.pdf",
-  },
-  {
-    title:
-      "Schímatos: A SHACL-Based Web-Form Generator for Knowledge Graph Editing",
-    venue: "ISWC 2020",
-    note: "1st of 5 authors",
-    href: "https://doi.org/10.1007/978-3-030-62466-8_5",
-  },
-  {
-    title: "on2ts: TypeScript generation from OWL ontologies and SHACL",
-    venue: "ISWC 2020 (Demos)",
-    note: "1st of 5 authors",
-    href: "https://ceur-ws.org/Vol-2721/paper590.pdf",
-  },
-];
-
-const coAuthoredPublications: Publication[] = [
-  {
-    title:
-      "Proving Soundness of SPARQL Query Results Using Selective Disclosure of RDF Datasets and Zero-Knowledge Proofs",
-    venue: "ESWC 2026",
-    note: "2nd of 3 authors",
-    href: "https://doi.org/10.1007/978-3-032-25156-5_16",
-  },
-  {
-    title: "Permission Manifests for Web Agents",
-    venue: "arXiv 2026",
-    note: "5th of 15 authors",
-    href: "https://doi.org/10.48550/arXiv.2601.02371",
-  },
-  {
-    title: "Addressing vulnerability in customer experience with AI-agents",
-    venue: "Journal of Service Management (Emerald), Vol. 37(3), pp. 418–450",
-    note: "2nd of 6 authors",
-    href: "https://doi.org/10.1108/JOSM-04-2025-0182",
-  },
-  {
-    title: "Introduce an Auditing Layer to Web Science",
-    venue: "WebSci 2025 (Companion)",
-    note: "2nd of 2 authors",
-    href: "https://doi.org/10.1145/3720554.3736184",
-  },
-  {
-    title:
-      "Let's Measure the Elephant in the Room: Facilitating Personalized Automated Analysis of Privacy Policies at Scale",
-    venue: "arXiv 2025",
-    note: "4th of 5 authors",
-    href: "https://doi.org/10.48550/arXiv.2507.14214",
-  },
-  {
-    title:
-      "An LLM-enabled semantic-centric framework to consume privacy policies",
-    venue: "arXiv 2025",
-    note: "4th of 5 authors",
-    href: "https://doi.org/10.48550/arXiv.2509.01716",
-  },
-  {
-    title: "Towards Computer-Using Personal Agents",
-    venue: "arXiv 2025",
-    note: "12th of 12 authors",
-    href: "https://doi.org/10.48550/arXiv.2503.15515",
-  },
-  {
-    title:
-      "A Scalable Communication Protocol for Networks of Large Language Models",
-    venue: "arXiv 2024",
-    note: "3rd of 7 authors",
-    href: "https://doi.org/10.48550/arXiv.2410.11905",
-  },
-  {
-    title:
-      "What's in a Pod? A Knowledge Graph Interpretation For The Solid Ecosystem",
-    venue: "QuWeDa@ISWC 2022",
-    note: "3rd of 6 authors",
-    href: "https://ceur-ws.org/Vol-3279/paper6.pdf",
-  },
-  {
-    title: "J2RM: An ontology-based JSON-to-RDF Mapping tool",
-    venue: "ISWC 2020 (Demos)",
-    note: "4th of 5 authors",
-    href: "https://ceur-ws.org/Vol-2721/paper593.pdf",
-  },
-];
-
 function ProjectCard({ project }: { project: Project }) {
   return (
-    <li className="flex flex-col rounded-xl border border-default-200 p-5">
+    <li className="group flex flex-col rounded-2xl border border-default-200 bg-content1/40 p-5 transition hover:-translate-y-0.5 hover:border-primary/60 hover:shadow-lg hover:shadow-primary/5">
       <div className="flex items-start justify-between gap-3">
         <h4 className="text-lg font-semibold">
           {project.href ? (
@@ -254,7 +134,7 @@ function ProjectCard({ project }: { project: Project }) {
 
 function PublicationCard({ publication }: { publication: Publication }) {
   return (
-    <li className="rounded-xl border border-default-200 p-5">
+    <li className="rounded-2xl border border-default-200 bg-content1/40 p-5 transition hover:border-primary/60">
       <p className="font-medium">
         {publication.href ? (
           <Link isExternal href={publication.href}>
@@ -285,8 +165,25 @@ export default function Home() {
       typeof="foaf:Person schema:Person"
     >
       {/* Hero */}
-      <section className="flex flex-col-reverse md:flex-row items-center gap-8 md:gap-12">
+      <section className="relative flex flex-col-reverse md:flex-row items-center gap-8 md:gap-12">
+        {/* Decorative glow behind the hero. */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -top-24 left-1/2 -z-10 h-72 w-full max-w-[36rem] -translate-x-1/2 rounded-full bg-gradient-to-r from-[#5EA2EF]/25 via-[#0072F5]/15 to-transparent blur-3xl"
+        />
         <div className="flex-1 text-center md:text-left">
+          <p className="mb-5 flex w-fit mx-auto md:mx-0 flex-wrap items-center justify-center gap-2 rounded-full border border-default-200 bg-content1/60 px-3 py-1 text-xs font-medium text-default-600 backdrop-blur">
+            <span className="h-1.5 w-1.5 rounded-full bg-success" />
+            Solid Lead, ODI
+            <span aria-hidden className="text-default-300">
+              /
+            </span>
+            DPhil, Oxford
+            <span aria-hidden className="text-default-300">
+              /
+            </span>
+            W3C spec editor
+          </p>
           <h1 className={title({ size: "lg" })}>
             Trustworthy AI for a&nbsp;
             <span className={title({ color: "blue", size: "lg" })}>
@@ -316,21 +213,24 @@ export default function Home() {
             Computing group), where his research focuses on trustworthy AI for
             the Web and decentralized data architectures.
           </p>
-          <div className="mt-6 flex flex-wrap gap-4 justify-center md:justify-start">
+          <div className="mt-6 flex flex-wrap gap-3 justify-center md:justify-start">
             <Link
-              className="font-medium"
-              color="primary"
+              className="rounded-full bg-primary px-5 py-2 font-medium text-primary-foreground hover:opacity-90"
               href="#projects"
-              size="lg"
             >
               View projects
             </Link>
             <Link
+              className="rounded-full border border-default-300 px-5 py-2 font-medium text-foreground hover:border-primary"
+              href="/cv"
+            >
+              CV
+            </Link>
+            <Link
               isExternal
-              className="font-medium"
+              className="rounded-full px-5 py-2 font-medium"
               href={`mailto:${siteConfig.email}`}
               property="schema:email"
-              size="lg"
             >
               Get in touch
             </Link>
@@ -340,7 +240,7 @@ export default function Home() {
           <NextImage
             priority
             alt="Jesse Wright"
-            className="rounded-2xl shadow-lg"
+            className="rounded-3xl shadow-2xl ring-1 ring-default-200"
             height={200}
             // schema:image + foaf:img point at the self-hosted profile photo.
             property="schema:image foaf:img"
@@ -422,6 +322,44 @@ export default function Home() {
             science and won the university medal for his thesis.
           </p>
         </div>
+      </section>
+
+      {/* Experience — summarised from config/resume.ts (the CV's source of truth) */}
+      <section className="scroll-mt-20" id="experience">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <h2 className={title({ size: "sm" })}>Experience</h2>
+          <div className="flex gap-4 text-sm">
+            <Link href="/cv">Full CV →</Link>
+            <Link download href={CV_PDF_PATH}>
+              PDF
+            </Link>
+          </div>
+        </div>
+        <ol className="mt-6 relative border-l border-default-200 ml-1.5 flex flex-col gap-6">
+          {resume.experience.slice(0, 6).map((role) => (
+            <li key={`${role.org}-${role.start}`} className="relative pl-6">
+              <span
+                aria-hidden
+                className={`absolute -left-[6px] top-1.5 h-2.5 w-2.5 rounded-full ${
+                  role.end === "Present" ? "bg-primary" : "bg-default-300"
+                }`}
+              />
+              <p className="text-xs font-medium uppercase tracking-wide text-default-500">
+                {role.start} – {role.end}
+              </p>
+              <h3 className="mt-0.5 text-lg font-semibold">
+                {role.title}
+                <span className="font-normal text-default-500">
+                  {" "}
+                  · {role.org}
+                </span>
+              </h3>
+              <p className="mt-1 text-default-600 max-w-3xl">
+                {role.bullets[0]}
+              </p>
+            </li>
+          ))}
+        </ol>
       </section>
 
       {/* Projects */}
