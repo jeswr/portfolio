@@ -48,6 +48,23 @@ jobs:
       - name: Run Playwright suite (builds + serves the production bundle)
         run: npm run e2e
 
+      # Print /cv from the production build the e2e run just made, so every PR
+      # shows the PDF its resume edits produce. Commit the result to
+      # public/jesse-wright-cv.pdf (or run `npm run cv:pdf` locally) to publish.
+      - name: Generate CV PDF
+        run: node scripts/cv-pdf.mjs
+        env:
+          CV_OUT: cv-preview/jesse-wright-cv.pdf
+
+      - name: Upload CV PDF
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: cv-pdf
+          path: cv-preview/
+          retention-days: 30
+          if-no-files-found: ignore
+
       - name: Upload Playwright report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4

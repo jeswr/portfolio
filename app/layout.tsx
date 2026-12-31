@@ -165,7 +165,7 @@ export default function RootLayout({
       >
         <Providers themeProps={{ attribute: "class", defaultTheme: "dark" }}>
           <div
-            className="relative flex flex-col h-screen"
+            className="relative flex flex-col h-screen print:block print:h-auto"
             // RDFa prefixes so the page doubles as a WebID profile. We DON'T set a
             // default `vocab`: with a default vocab, bare HTML rel tokens (the
             // security tokens `noopener`/`noreferrer`, and `me`) would expand into
@@ -177,10 +177,10 @@ export default function RootLayout({
             prefix={toPrefix(siteConfig.prefixes)}
           >
             <Navbar />
-            <main className="container mx-auto max-w-5xl pt-16 px-6 flex-grow">
+            <main className="container mx-auto max-w-5xl pt-16 px-6 flex-grow print:max-w-none print:p-0">
               {children}
             </main>
-            <footer className="w-full flex items-center justify-center gap-2 py-6 text-sm text-default-500">
+            <footer className="w-full flex items-center justify-center gap-2 py-6 text-sm text-default-500 print:hidden">
               <span>© {new Date().getFullYear()} Jesse Wright</span>
               <span aria-hidden>·</span>
               <NextLink className="text-primary" href="/#me">

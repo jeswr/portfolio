@@ -1,3 +1,25 @@
+# jeswr.org
+
+## CV / resume
+
+The CV lives at [`/cv`](https://jeswr.org/cv) and is generated from data:
+
+- `config/resume.ts`: profile, experience, education, standards work, talks, skills
+- `config/publications.ts`: publications (shared with the homepage)
+
+After editing either file, regenerate the downloadable PDF and commit it:
+
+```bash
+npm run cv:pdf   # next build, then prints /cv to public/jesse-wright-cv.pdf
+```
+
+Set `CHROMIUM_PATH` to use an existing Chromium instead of the one from
+`npx playwright install`. CI also uploads the PDF for every push as the
+`cv-pdf` artifact, and visitors can print the page themselves (the page has
+A4 print CSS).
+
+---
+
 # Next.js & NextUI Template
 
 This is a template for creating applications using Next.js 14 (app directory) and NextUI (v2).

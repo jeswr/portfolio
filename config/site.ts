@@ -36,6 +36,10 @@ export const siteConfig = {
       href: "/#about",
     },
     {
+      label: "Experience",
+      href: "/#experience",
+    },
+    {
       label: "Projects",
       href: "/#projects",
     },
@@ -46,6 +50,10 @@ export const siteConfig = {
     {
       label: "Writing",
       href: "https://blog.jeswr.org",
+    },
+    {
+      label: "CV",
+      href: "/cv",
     },
   ],
   navMenuItems: [
@@ -54,6 +62,10 @@ export const siteConfig = {
       href: "/#about",
     },
     {
+      label: "Experience",
+      href: "/#experience",
+    },
+    {
       label: "Projects",
       href: "/#projects",
     },
@@ -64,6 +76,10 @@ export const siteConfig = {
     {
       label: "Writing",
       href: "https://blog.jeswr.org",
+    },
+    {
+      label: "CV",
+      href: "/cv",
     },
     {
       label: "GitHub",
